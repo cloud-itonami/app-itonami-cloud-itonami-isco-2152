@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-215-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2152",
+  "ontologySha256": "afda397042b9d39f61236be4fff38bdcc2471fed66917814414f03288a18f579",
+  "ontologyMetadataSha256": "26d42106ccff33fa519dfc7c725ab1d811c6b76949a73918b65016ecb4e22b27",
+  "sdkTreeSha256": "c9d3969fda051f5b77e4bdb1b56285d46474f900162592fa21f099ddbe9867c2",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e6f6f557d1b2f3eb0c0be85be55a108301c09c20bae16d42cf4c3ddbc7f43a10"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a85a84029bf770b4045eca2e475480fe3ef6ef70c4cff862e6589710984128fb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8a7f78057df0a8ba0d1415b47ec85b37351772e32071fbc6613ae0a143d91ecc"
+    },
+    {
+      "path": "sdk/ontology/actions/approveVendorMembership.ts",
+      "sha256": "828b3adb968938855e9c67f48643791e4022c739d331f6d4163007021992a9c4"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeRoboticsGate.ts",
+      "sha256": "3084481d4a8ad6f323c8846fcf6ce99d7250a118ef53fdd6c06d3a92d035c5af"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDesignRecord.ts",
+      "sha256": "1ef648e24007311d68e33534255069cb4990ca839518a17e64c46108e750004c"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernanceDecision.ts",
+      "sha256": "f5f4351d52596d713de968de79aa85bda46efbc1279606ded4c1765e18f92778"
+    },
+    {
+      "path": "sdk/ontology/actions/validateBomPowerBudget.ts",
+      "sha256": "25e67e11f4f3caa91d8d4b911580dfe95570ffb436fc98162d15996b28c2e242"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bc04a4596c6fa23e61ad70dab2b8a20db2fc5447686c709dc69c8c49b9c9591b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2af230c4cc687b981c130e7c41f7d0e7283c16a11c908b87bd52d13c31d7d4f0"
+    },
+    {
+      "path": "sdk/ontology/objects/ApprovedVendor.ts",
+      "sha256": "ae36da6aa30fd5766dbafd0847dcad05b3db9548a683e3dbab81f572d125ed92"
+    },
+    {
+      "path": "sdk/ontology/objects/BillOfMaterialsEntry.ts",
+      "sha256": "a1fd2733c99e783d065c325ccc86f50ae69098d3d8272ceec93cb146f7fe2528"
+    },
+    {
+      "path": "sdk/ontology/objects/BoardPowerBudget.ts",
+      "sha256": "54c11f33660bdf651d971545066e8e62f6b7012869ad3e3e28e9bf0019e98bde"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineeringDesignRecord.ts",
+      "sha256": "5bc57a54cc9c41f8c9597ad9012b69545a0317a3f33cc4f56c4066a3b15f5dfd"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "d05e1f378ba0d880d7c7a546c7bd3636784607ea52edaec699863ccb027d1e38"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticsExecutionGate.ts",
+      "sha256": "08b486038eaa8bdc31cb28481270ec9d0ca3a6066a354801f07d4f03e12b1a4f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

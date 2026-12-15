@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2152
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityelectronicsengineering.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2152")
+  (:iri-base "https://itonami.cloud/ns/community-electronics-engineering#")
+
+  (class :community-electronics-engineering/EngineeringDesignRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electronics-engineering/DomainGovernedArtifact])
+    (:primary-key :community-electronics-engineering/entityId)
+    (:required [:community-electronics-engineering/entityId :community-electronics-engineering/designTitle :community-electronics-engineering/circuitTopology :community-electronics-engineering/signalAnalysisNotes :community-electronics-engineering/designTimestamp :community-electronics-engineering/isApproved])
+    (:invariant "The advisor must not propose components whose vendor is absent from the ApprovedVendor set; set membership is a hard precondition.")
+    (:meaning "Cognitive design agent producing engineering design records and BOM proposals within the langgraph StateGraph intake-to-advise phase."))
+
+  (class :community-electronics-engineering/BillOfMaterialsEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electronics-engineering/DomainGovernedArtifact])
+    (:primary-key :community-electronics-engineering/entityId)
+    (:required [:community-electronics-engineering/entityId :community-electronics-engineering/componentName :community-electronics-engineering/powerDrawMilliWatts :community-electronics-engineering/quantity :community-electronics-engineering/vendorId :community-electronics-engineering/entryTimestamp])
+    (:invariant "The sum of all proposed BOM entries' powerDrawMilliWatts multiplied by quantity must not exceed the BoardPowerBudget's budgetMilliWatts.")
+    (:meaning "Governance agent that evaluates BOM HARD invariants (arithmetic and set membership) and renders commit or hold decisions."))
+
+  (class :community-electronics-engineering/ApprovedVendor
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electronics-engineering/DomainGovernedArtifact])
+    (:primary-key :community-electronics-engineering/entityId)
+    (:required [:community-electronics-engineering/entityId :community-electronics-engineering/vendorName :community-electronics-engineering/regionCode :community-electronics-engineering/isMembershipActive :community-electronics-engineering/membershipSince])
+    (:invariant "Physical execution is robotics-gated; the actor must never directly invoke physical actions outside the RoboticsExecutionGate authorization.")
+    (:meaning "Top-level actor orchestrating the langgraph StateGraph pipeline: intake → advise → govern → decide → commit/hold."))
+
+  (class :community-electronics-engineering/BoardPowerBudget
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electronics-engineering/DomainGovernedArtifact])
+    (:primary-key :community-electronics-engineering/entityId)
+    (:required [:community-electronics-engineering/entityId :community-electronics-engineering/boardIdentifier :community-electronics-engineering/budgetMilliWatts :community-electronics-engineering/headroomPercent :community-electronics-engineering/budgetTimestamp])
+    (:invariant "Measurement probes must exit with code 0 to proceed; exit code 2 indicates measurement failure and must halt the pipeline.")
+    (:meaning "Operational layer handling measurement probes, evidence collection, and the physics.edn solver integration via kotoba.robotics.process."))
+
+  (class :community-electronics-engineering/RoboticsExecutionGate
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electronics-engineering/DomainGovernedArtifact])
+    (:primary-key :community-electronics-engineering/entityId)
+    (:required [:community-electronics-engineering/entityId :community-electronics-engineering/gateStatus :community-electronics-engineering/roboticsProfileId :community-electronics-engineering/humanApprovalRequired :community-electronics-engineering/gateTimestamp])
+    (:invariant "Every persisted BOM entry must carry a non-null vendorId that resolves to an active ApprovedVendor membership.")
+    (:meaning "Persistence layer for design records, BOM entries, vendor memberships, and governance decisions within the ontology."))
+
+  (class :community-electronics-engineering/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electronics-engineering/DomainGovernedArtifact])
+    (:primary-key :community-electronics-engineering/entityId)
+    (:required [:community-electronics-engineering/entityId :community-electronics-engineering/decisionOutcome :community-electronics-engineering/rationale :community-electronics-engineering/invariantsChecked :community-electronics-engineering/decisionTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The output of the governor node in the langgraph StateGraph, recording a commit or hold decision with rationale."))
+
+  (relation :community-electronics-engineering/designContainsBomEntries
+    (:from :community-electronics-engineering/EngineeringDesignRecord)
+    (:to :community-electronics-engineering/BillOfMaterialsEntry)
+    (:foreign-key :community-electronics-engineering/entityId))
+
+  (relation :community-electronics-engineering/bomEntrySourcesVendor
+    (:from :community-electronics-engineering/BillOfMaterialsEntry)
+    (:to :community-electronics-engineering/ApprovedVendor)
+    (:foreign-key :community-electronics-engineering/entityId))
+
+  (relation :community-electronics-engineering/designGovernedByBudget
+    (:from :community-electronics-engineering/EngineeringDesignRecord)
+    (:to :community-electronics-engineering/BoardPowerBudget)
+    (:foreign-key :community-electronics-engineering/entityId))
+
+  (relation :community-electronics-engineering/designRequiresExecutionGate
+    (:from :community-electronics-engineering/EngineeringDesignRecord)
+    (:to :community-electronics-engineering/RoboticsExecutionGate)
+    (:foreign-key :community-electronics-engineering/entityId))
+
+  (relation :community-electronics-engineering/designProducesGovernanceDecision
+    (:from :community-electronics-engineering/EngineeringDesignRecord)
+    (:to :community-electronics-engineering/GovernanceDecision)
+    (:foreign-key :community-electronics-engineering/entityId))
+
+  (action :community-electronics-engineering/register-design-record
+    (:target :community-electronics-engineering/EngineeringDesignRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new engineering design record from the advisor's cognitive output, initiating the langgraph intake node."))
+
+  (action :community-electronics-engineering/validate-bom-power-budget
+    (:target :community-electronics-engineering/BillOfMaterialsEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the power-budget arithmetic invariant: sum all BOM entries' power draws against the board's registered budget ceiling."))
+
+  (action :community-electronics-engineering/approve-vendor-membership
+    (:target :community-electronics-engineering/ApprovedVendor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or reactivate a vendor on the approved-vendor membership list, enforcing set-membership invariants."))
+
+  (action :community-electronics-engineering/authorize-robotics-gate
+    (:target :community-electronics-engineering/RoboticsExecutionGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a robotics execution gate to authorized status after human-approval interrupt resolves."))
+
+  (action :community-electronics-engineering/render-governance-decision
+    (:target :community-electronics-engineering/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emit a commit or hold decision from the governor node, recording which invariants were checked and the rationale."))
+
+)
