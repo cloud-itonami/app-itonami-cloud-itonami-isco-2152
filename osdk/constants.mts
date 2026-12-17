@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2152" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-215-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityelectronicsengineering" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2152" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2152" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Electronics Engineers (ISCO-08 2152)" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the ISCO-08 2152 Electronics Engineers occupation, governing cognitive design work, BOM power-budget arithmetic, approved-vendor membership, and robotics-gated physical execution through" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-electronics-engineering-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2152 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2152: cloud-itonami-isco-2152" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2152ToRepositoryAnchor",
+    "fromObject": "Isco2152SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2152ToCanonicalParent",
+    "fromObject": "Isco2152SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2152-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "EngineeringDesignRecord": "entityId",
-  "BillOfMaterialsEntry": "entityId",
-  "ApprovedVendor": "entityId",
-  "BoardPowerBudget": "entityId",
-  "RoboticsExecutionGate": "entityId",
-  "GovernanceDecision": "entityId"
+  "Isco2152SchemeEntry": "schemeEntryId",
+  "Isco2152ConceptNode": "conceptNodeId",
+  "Isco2152CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2152Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-design-record": {
-    "objectType": "EngineeringDesignRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2152SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "validate-bom-power-budget": {
-    "objectType": "BillOfMaterialsEntry",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco2152ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-vendor-membership": {
-    "objectType": "ApprovedVendor",
-    "primaryKey": "entityId"
-  },
-  "authorize-robotics-gate": {
-    "objectType": "RoboticsExecutionGate",
-    "primaryKey": "entityId"
-  },
-  "render-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2152CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
